@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Этикетки для кухни — Планета Х</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --cream:#FDF8F3;
+  --terra:#E85D3A;
+  --gold:#D4A052;
+  --dark:#2D2A26;
+  --line:rgba(45,42,38,.1);
+  --soft:rgba(45,42,38,.55);
+  --frost:#5B8AA6;
+}
+html,body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--dark);line-height:1.5;-webkit-font-smoothing:antialiased}
+
+.wrap{max-width:1240px;margin:0 auto;padding:48px 28px 80px}
+
+.hero{text-align:center;margin-bottom:36px}
+.hero .eyebrow{font-family:'Caveat',cursive;color:var(--terra);font-size:30px;line-height:1;margin-bottom:6px}
+.hero h1{font-size:46px;font-weight:700;letter-spacing:-.02em;margin-bottom:14px}
+.hero p{font-size:17px;color:var(--soft);max-width:640px;margin:0 auto}
+
+.divider{width:48px;height:3px;background:var(--gold);border-radius:2px;margin:18px auto 22px}
+
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
+@media(max-width:980px){.grid{grid-template-columns:1fr}}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 1px 2px rgba(45,42,38,.04)}
+.card + .card{margin-top:18px}
+.card-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px;gap:14px}
+.card-title{font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.card-hint{font-family:'Caveat',cursive;font-size:20px;color:var(--terra)}
+
+.tabs{display:grid;gap:8px;margin-bottom:14px}
+.tabs.cols-3{grid-template-columns:repeat(3,1fr)}
+.tab{
+  background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:12px 8px;
+  font-family:inherit;font-size:13px;font-weight:500;color:var(--dark);cursor:pointer;
+  transition:background .15s,color .15s,border-color .15s;text-align:center
+}
+.tab:hover{border-color:var(--terra)}
+.tab.active{background:rgba(232,93,58,.13);color:var(--terra);border-color:var(--terra);font-weight:600}
+.tab .ico{font-size:22px;display:block;margin-bottom:4px}
+.tab .sub{font-size:11px;color:var(--soft);margin-top:2px;line-height:1.2}
+.tab.active .sub{color:rgba(232,93,58,.7)}
+
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;color:var(--soft);margin-bottom:6px;font-weight:500}
+.field-row{display:flex;align-items:center;gap:8px;background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:10px 14px;transition:border-color .15s}
+.field-row:focus-within{border-color:var(--terra)}
+.field-row input,.field-row textarea{
+  width:100%;border:none;background:transparent;font-family:'Inter',sans-serif;font-size:15px;font-weight:500;color:var(--dark);outline:none;resize:vertical
+}
+.field-row textarea{min-height:50px;line-height:1.4}
+.field-row .unit{font-size:13px;color:var(--soft);white-space:nowrap}
+
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:540px){.row4{grid-template-columns:repeat(2,1fr)}}
+
+.select{
+  width:100%;border:1px solid var(--line);background:var(--cream);border-radius:12px;
+  padding:11px 14px;font-family:'Inter',sans-serif;font-size:14px;font-weight:500;color:var(--dark);
+  outline:none;appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'><path d='M1 1L6 6L11 1' stroke='%232D2A26' stroke-width='1.6' stroke-linecap='round'/></svg>");
+  background-repeat:no-repeat;background-position:right 14px center;padding-right:38px
+}
+.select:focus{border-color:var(--terra)}
+
+/* ============== ОДИНОЧНОЕ ПРЕВЬЮ ============== */
+.preview-wrap{display:flex;justify-content:center;padding:14px 0}
+.label-card{
+  background:#fff;border:1px solid var(--line);border-radius:8px;
+  padding:14px;display:flex;flex-direction:column;position:relative;overflow:hidden;
+  box-shadow:0 4px 16px rgba(45,42,38,.08);
+  font-family:'Inter',sans-serif
+}
+/* Размеры этикеток в мм — реальные физические */
+.label-card.shape-square{width:90mm;height:90mm}
+.label-card.shape-horiz{width:90mm;height:60mm}
+.label-card.shape-vert{width:60mm;height:90mm}
+
+.label-card .accent-bar{height:4px;border-radius:2px;margin-bottom:8px;flex-shrink:0}
+.label-card.theme-freezer .accent-bar{background:var(--frost)}
+.label-card.theme-jar .accent-bar{background:var(--gold)}
+.label-card.theme-meal .accent-bar{background:var(--terra)}
+
+.label-head{display:flex;align-items:center;gap:6px;margin-bottom:6px;flex-shrink:0}
+.label-logo{height:18px;width:auto;display:block}
+.label-theme-tag{margin-left:auto;font-family:'Caveat',cursive;font-size:13px;line-height:1}
+.theme-freezer .label-theme-tag{color:var(--frost)}
+.theme-jar .label-theme-tag{color:var(--gold)}
+.theme-meal .label-theme-tag{color:var(--terra)}
+
+.label-name{font-weight:700;line-height:1.15;letter-spacing:-.01em;color:var(--dark);margin-bottom:6px;word-wrap:break-word}
+.shape-square .label-name{font-size:18px}
+.shape-horiz .label-name{font-size:16px}
+.shape-vert .label-name{font-size:14px}
+
+.label-desc{color:var(--soft);line-height:1.35;margin-bottom:auto;word-wrap:break-word;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical}
+.shape-square .label-desc{font-size:9.5px;-webkit-line-clamp:4}
+.shape-horiz .label-desc{font-size:9px;-webkit-line-clamp:2}
+.shape-vert .label-desc{font-size:9px;-webkit-line-clamp:5}
+
+.label-meta{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;font-size:9px;flex-shrink:0}
+.shape-vert .label-meta{grid-template-columns:1fr}
+.label-meta .l{color:var(--soft)}
+.label-meta .v{color:var(--dark);font-weight:600}
+
+.label-kbju{margin-top:4px;display:flex;justify-content:space-between;font-size:8px;color:var(--soft);flex-shrink:0}
+.label-kbju span{display:flex;flex-direction:column;align-items:center}
+.label-kbju .v{color:var(--dark);font-weight:700;font-size:10px}
+
+/* ============== КОРЗИНА ============== */
+.cart{margin-top:14px}
+.cart-empty{padding:30px 16px;text-align:center;color:var(--soft);font-style:italic;font-size:14px;background:var(--cream);border:1px dashed var(--line);border-radius:12px}
+.cart-items{display:flex;flex-direction:column;gap:8px}
+.cart-item{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--cream);
+  border:1px solid var(--line);border-radius:10px;font-size:13px;cursor:pointer;
+  transition:border-color .15s,background .15s
+}
+.cart-item:hover{border-color:var(--terra)}
+.cart-item.editing{background:#fff;border-color:var(--terra);box-shadow:0 0 0 3px rgba(232,93,58,.08)}
+.cart-item .ci-thumb{width:36px;height:36px;border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px}
+.cart-item .ci-thumb.theme-freezer{background:rgba(91,138,166,.15);color:var(--frost)}
+.cart-item .ci-thumb.theme-jar{background:rgba(212,160,82,.15);color:var(--gold)}
+.cart-item .ci-thumb.theme-meal{background:rgba(232,93,58,.15);color:var(--terra)}
+.cart-item .ci-name{flex:1;font-weight:500;color:var(--dark);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.cart-item .ci-name small{display:block;color:var(--soft);font-weight:400;font-size:11px}
+.cart-item .ci-actions{display:flex;gap:4px;flex-shrink:0}
+.cart-item .ci-actions button{background:transparent;border:none;color:var(--soft);cursor:pointer;padding:4px 8px;border-radius:6px;font-size:14px;line-height:1;transition:background .15s,color .15s}
+.cart-item .ci-actions button:hover{background:var(--dark);color:#fff}
+
+/* ============== ПРЕДПРОСМОТР ЛИСТА ============== */
+.sheet-section{margin-top:14px}
+.sheet-preview-wrap{display:flex;justify-content:center}
+.sheet-preview-page{
+  width:100%;max-width:300px;background:#fff;border:1px solid var(--line);border-radius:4px;
+  box-shadow:0 4px 14px rgba(45,42,38,.08);padding:3%;
+  display:flex;flex-wrap:wrap;gap:2.5%;align-content:flex-start;
+  aspect-ratio:210/297
+}
+body.format-a5 .sheet-preview-page{aspect-ratio:148/210}
+body.format-letter .sheet-preview-page{aspect-ratio:216/279}
+.mini-label{
+  background:var(--cream);border:1px dashed rgba(45,42,38,.25);border-radius:3px;
+  padding:5%;display:flex;flex-direction:column;overflow:hidden;font-size:6px;line-height:1.2;
+  position:relative
+}
+.mini-label.shape-square{width:46.5%;aspect-ratio:1/1}
+.mini-label.shape-horiz{width:46.5%;aspect-ratio:3/2}
+.mini-label.shape-vert{width:30.5%;aspect-ratio:2/3}
+.mini-label .mini-accent{height:1.5px;border-radius:1px;margin-bottom:2px;flex-shrink:0}
+.mini-label.theme-freezer .mini-accent{background:var(--frost)}
+.mini-label.theme-jar .mini-accent{background:var(--gold)}
+.mini-label.theme-meal .mini-accent{background:var(--terra)}
+.mini-label .mini-name{font-weight:700;line-height:1.1;color:var(--dark);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.shape-square .mini-name, .shape-vert .mini-name{font-size:8px;-webkit-line-clamp:3}
+.shape-horiz .mini-name{font-size:8px;-webkit-line-clamp:2}
+.mini-label .mini-date{font-size:5.5px;color:var(--soft);margin-top:auto;line-height:1.3}
+.mini-label .mini-date strong{color:var(--dark);font-weight:600}
+.sheet-info{text-align:center;margin-top:10px;font-size:13px;color:var(--soft)}
+.sheet-info strong{color:var(--dark)}
+
+.btn-row{margin-top:18px;display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.btn{
+  background:transparent;color:var(--dark);border:1px solid var(--line);border-radius:999px;padding:10px 20px;
+  font-family:'Inter',sans-serif;font-size:14px;font-weight:500;cursor:pointer;
+  transition:transform .1s,background .15s,color .15s,border-color .15s;letter-spacing:.02em;
+  display:inline-block;text-decoration:none;text-align:center;line-height:1.2
+}
+.btn:hover{background:var(--dark);color:#fff;border-color:var(--dark)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--dark);color:#fff;border-color:var(--dark)}
+.btn.primary:hover{background:var(--terra);border-color:var(--terra)}
+.btn.small{padding:7px 14px;font-size:13px}
+
+.legend{margin-top:14px;font-size:12px;color:var(--soft);line-height:1.6}
+.meta{margin-top:34px;text-align:center;font-size:13px;color:var(--soft)}
+
+/* ============== ПЕЧАТЬ ============== */
+.print-sheet{display:none}
+
+@media print{
+  body{background:#fff}
+  .wrap, .meta, .hero, .grid > .card{display:none !important}
+  .print-sheet{
+    display:flex !important;flex-wrap:wrap;align-content:flex-start;gap:5mm;
+    margin:0;padding:0
+  }
+  body.format-a4 .print-sheet{width:194mm}
+  body.format-a5 .print-sheet{width:132mm}
+  body.format-letter .print-sheet{width:200mm}
+  .print-sheet .label-card{
+    box-shadow:none !important;border:1px dashed rgba(45,42,38,.3) !important;
+    page-break-inside:avoid;break-inside:avoid
+  }
+}
+</style>
+</head>
+<body class="format-a4">
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Чтобы потом помнить, что внутри</div>
+    <h1>Этикетки для кухни</h1>
+    <div class="divider"></div>
+    <p>На банки заготовок, пакеты в морозилке, контейнеры с готовой едой. Соберите смешанный лист — разные продукты, разные формы — и распечатайте всё разом.</p>
+  </header>
+
+  <div class="grid">
+    <section class="card">
+      <div class="card-head">
+        <div class="card-title" id="form-title">Новая этикетка</div>
+        <div class="card-hint">впишите и добавьте на лист</div>
+      </div>
+
+      <div class="field">
+        <label>Тип содержимого</label>
+        <div class="tabs cols-3" id="theme-tabs">
+          <button class="tab active" data-theme="freezer"><span class="ico">❄</span>Морозилка</button>
+          <button class="tab" data-theme="jar"><span class="ico">🫙</span>Банка</button>
+          <button class="tab" data-theme="meal"><span class="ico">🍱</span>Контейнер</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Форма этикетки</label>
+        <div class="tabs cols-3" id="shape-tabs">
+          <button class="tab" data-shape="square"><span class="ico">▢</span>Квадрат<span class="sub">90×90 мм</span></button>
+          <button class="tab active" data-shape="horiz"><span class="ico">▭</span>Горизонт<span class="sub">90×60 мм</span></button>
+          <button class="tab" data-shape="vert"><span class="ico">▯</span>Вертикаль<span class="sub">60×90 мм</span></button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="name">Название</label>
+        <div class="field-row">
+          <input id="name" type="text" placeholder="Например, Борщ" value="Борщ домашний">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="desc">Состав / комментарий</label>
+        <div class="field-row">
+          <textarea id="desc" placeholder="Что внутри: говядина, свёкла, картофель…">Говядина, свёкла, капуста, картофель, морковь, лук, томат, чеснок, укроп</textarea>
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label for="date">Дата заготовки</label>
+          <div class="field-row"><input id="date" type="date"></div>
+        </div>
+        <div class="field">
+          <label for="shelf">Хранить</label>
+          <select id="shelf" class="select"></select>
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label for="weight">Объём / масса</label>
+          <div class="field-row"><input id="weight" type="text" placeholder="500 мл"></div>
+        </div>
+        <div class="field">
+          <label for="storage">Условия хранения</label>
+          <div class="field-row"><input id="storage" type="text" placeholder="Морозилка −18°C"></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>КБЖУ на 100 г <span style="color:var(--soft);font-weight:400">— по желанию</span></label>
+        <div class="row4">
+          <div class="field-row" style="padding:8px 12px"><input id="kcal" type="text" inputmode="decimal" pattern="[0-9.,]*" placeholder="ккал"></div>
+          <div class="field-row" style="padding:8px 12px"><input id="prot" type="text" inputmode="decimal" pattern="[0-9.,]*" placeholder="Б"></div>
+          <div class="field-row" style="padding:8px 12px"><input id="fat" type="text" inputmode="decimal" pattern="[0-9.,]*" placeholder="Ж"></div>
+          <div class="field-row" style="padding:8px 12px"><input id="carb" type="text" inputmode="decimal" pattern="[0-9.,]*" placeholder="У"></div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" id="cancel-edit" hidden title="Выйти из режима правки без сохранения изменений">Отмена</button>
+        <button class="btn" id="add-six">× 6 одинаковых</button>
+        <button class="btn primary" id="add-one">➕ Добавить на лист</button>
+        <button class="btn primary" id="save-edit" hidden>Сохранить изменения</button>
+      </div>
+    </section>
+
+    <div>
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title">Так выглядит</div>
+          <div class="card-hint">предпросмотр</div>
+        </div>
+        <div class="preview-wrap">
+          <div class="label-card theme-freezer shape-horiz" id="preview-card">
+            <div class="accent-bar"></div>
+            <div class="label-head">
+              <img class="label-logo" src="logo.png" alt="Планета X">
+              <span class="label-theme-tag" id="theme-tag">Морозилка</span>
+            </div>
+            <div class="label-name" id="p-name">Борщ домашний</div>
+            <div class="label-desc" id="p-desc">Говядина, свёкла, капуста, картофель, морковь, лук, томат, чеснок, укроп</div>
+            <div class="label-meta">
+              <div class="l">Заготовлено</div><div class="v" id="p-date">—</div>
+              <div class="l">Годен до</div><div class="v" id="p-best">—</div>
+              <div class="l">Объём/масса</div><div class="v" id="p-weight">—</div>
+              <div class="l">Хранение</div><div class="v" id="p-storage">—</div>
+            </div>
+            <div class="label-kbju" id="p-kbju" hidden>
+              <span><span class="v" id="p-kcal">—</span>ккал</span>
+              <span><span class="v" id="p-prot">—</span>Б</span>
+              <span><span class="v" id="p-fat">—</span>Ж</span>
+              <span><span class="v" id="p-carb">—</span>У</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title">Лист на печать <span id="cart-count" style="font-weight:400;color:var(--soft);text-transform:none;letter-spacing:0"></span></div>
+          <div class="card-hint">корзина</div>
+        </div>
+
+        <div class="row2" style="margin-bottom:12px">
+          <div class="field" style="margin-bottom:0">
+            <label for="format">Формат бумаги</label>
+            <select id="format" class="select">
+              <option value="A4">A4 (210×297 мм)</option>
+              <option value="A5">A5 (148×210 мм)</option>
+              <option value="Letter">Letter (216×279 мм)</option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:0;display:flex;flex-direction:column;justify-content:flex-end">
+            <button class="btn small" id="clear-cart">Очистить лист</button>
+          </div>
+        </div>
+
+        <div class="cart" id="cart"></div>
+
+        <div class="sheet-section">
+          <div class="sheet-preview-wrap">
+            <div class="sheet-preview-page" id="sheet-preview"></div>
+          </div>
+          <div class="sheet-info" id="sheet-info">A4 · пусто</div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn primary" id="print-btn">🖨 Печать листа</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="meta">Этикетки для кухни · Планета Х</div>
+</div>
+
+<!-- Лист печати — заполняется JS перед окном печати -->
+<div class="print-sheet" id="print-sheet"></div>
+
+<script>
+(() => {
+  const SHELF_OPTIONS = {
+    freezer: [
+      { v: '90',  t: '3 месяца — суп / бульон / готовая еда' },
+      { v: '180', t: '6 месяцев — мясо / рыба / овощи' },
+      { v: '365', t: '12 месяцев — ягоды / фрукты' },
+      { v: '60',  t: '2 месяца — тесто' },
+      { v: '0',   t: 'Указать вручную' }
+    ],
+    jar: [
+      { v: '365', t: '12 месяцев — варенье / джем' },
+      { v: '180', t: '6 месяцев — соленья / маринады' },
+      { v: '90',  t: '3 месяца — соус / кетчуп' },
+      { v: '14',  t: '2 недели — открытая банка' },
+      { v: '0',   t: 'Указать вручную' }
+    ],
+    meal: [
+      { v: '3', t: '3 дня — готовое блюдо в холодильнике' },
+      { v: '5', t: '5 дней — выпечка' },
+      { v: '2', t: '2 дня — салат с заправкой' },
+      { v: '1', t: '1 день — нарезанные овощи' },
+      { v: '0', t: 'Указать вручную' }
+    ]
+  };
+
+  const STORAGE_DEFAULTS = {
+    freezer: 'Морозилка −18°C',
+    jar: 'Тёмное прохладное место',
+    meal: 'Холодильник +4°C'
+  };
+
+  const THEME_LABEL = {
+    freezer: 'Морозилка',
+    jar: 'Заготовка',
+    meal: 'Готовая еда'
+  };
+
+  const THEME_DEFAULT_SHAPE = {
+    freezer: 'horiz',
+    jar: 'square',
+    meal: 'horiz'
+  };
+
+  const THEME_ICON = { freezer: '❄', jar: '🫙', meal: '🍱' };
+
+  // ===== State =====
+  const state = {
+    theme: 'freezer',
+    shape: 'horiz',
+    format: 'A4',
+    editingId: null,
+    labels: []
+  };
+
+  let nextId = 1;
+
+  // ===== Page rule =====
+  const pageStyleEl = document.createElement('style');
+  document.head.appendChild(pageStyleEl);
+  function setPageRule(fmt){
+    pageStyleEl.textContent = `@page { size: ${fmt}; margin: 8mm }`;
+  }
+
+  // ===== DOM =====
+  const els = {
+    name: document.getElementById('name'),
+    desc: document.getElementById('desc'),
+    date: document.getElementById('date'),
+    shelf: document.getElementById('shelf'),
+    weight: document.getElementById('weight'),
+    storage: document.getElementById('storage'),
+    kcal: document.getElementById('kcal'),
+    prot: document.getElementById('prot'),
+    fat: document.getElementById('fat'),
+    carb: document.getElementById('carb'),
+    formatSel: document.getElementById('format'),
+    formTitle: document.getElementById('form-title'),
+    pName: document.getElementById('p-name'),
+    pDesc: document.getElementById('p-desc'),
+    pDate: document.getElementById('p-date'),
+    pBest: document.getElementById('p-best'),
+    pWeight: document.getElementById('p-weight'),
+    pStorage: document.getElementById('p-storage'),
+    pKbju: document.getElementById('p-kbju'),
+    pKcal: document.getElementById('p-kcal'),
+    pProt: document.getElementById('p-prot'),
+    pFat: document.getElementById('p-fat'),
+    pCarb: document.getElementById('p-carb'),
+    themeTag: document.getElementById('theme-tag'),
+    previewCard: document.getElementById('preview-card'),
+    printSheet: document.getElementById('print-sheet'),
+    sheetPreview: document.getElementById('sheet-preview'),
+    sheetInfo: document.getElementById('sheet-info'),
+    cart: document.getElementById('cart'),
+    cartCount: document.getElementById('cart-count'),
+    addOne: document.getElementById('add-one'),
+    addSix: document.getElementById('add-six'),
+    saveEdit: document.getElementById('save-edit'),
+    cancelEdit: document.getElementById('cancel-edit'),
+    clearCart: document.getElementById('clear-cart')
+  };
+
+  // ===== Helpers =====
+  function fmtDate(d){
+    if (!d) return '—';
+    const [y, m, day] = d.split('-');
+    return `${day}.${m}.${y}`;
+  }
+  function addDays(dateStr, days){
+    if (!dateStr || !days) return null;
+    const d = new Date(dateStr);
+    d.setDate(d.getDate() + parseInt(days, 10));
+    return d.toISOString().slice(0, 10);
+  }
+  function setOrDash(el, v){ el.textContent = v && String(v).trim() ? v : '—'; }
+  function escape(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+  function fillShelf(){
+    const opts = SHELF_OPTIONS[state.theme];
+    els.shelf.innerHTML = opts.map(o => `<option value="${o.v}">${o.t}</option>`).join('');
+  }
+
+  // ===== Form ↔ State helpers =====
+  function readForm(){
+    return {
+      theme: state.theme,
+      shape: state.shape,
+      name: els.name.value,
+      desc: els.desc.value,
+      date: els.date.value,
+      shelfDays: els.shelf.value,
+      weight: els.weight.value,
+      storage: els.storage.value,
+      kcal: els.kcal.value, prot: els.prot.value, fat: els.fat.value, carb: els.carb.value
+    };
+  }
+  function fillForm(item){
+    state.theme = item.theme;
+    state.shape = item.shape;
+    document.querySelectorAll('#theme-tabs .tab').forEach(b => b.classList.toggle('active', b.dataset.theme === item.theme));
+    document.querySelectorAll('#shape-tabs .tab').forEach(b => b.classList.toggle('active', b.dataset.shape === item.shape));
+    fillShelf();
+    els.name.value = item.name;
+    els.desc.value = item.desc;
+    els.date.value = item.date || new Date().toISOString().slice(0, 10);
+    els.shelf.value = item.shelfDays || '0';
+    els.weight.value = item.weight;
+    els.storage.value = item.storage;
+    els.kcal.value = item.kcal; els.prot.value = item.prot; els.fat.value = item.fat; els.carb.value = item.carb;
+    renderPreview();
+  }
+
+  // ===== Preview (single card) =====
+  function renderPreview(){
+    els.previewCard.className = `label-card theme-${state.theme} shape-${state.shape}`;
+    els.themeTag.textContent = THEME_LABEL[state.theme];
+    setOrDash(els.pName, els.name.value);
+    setOrDash(els.pDesc, els.desc.value);
+    setOrDash(els.pDate, fmtDate(els.date.value));
+    const shelfDays = parseInt(els.shelf.value, 10);
+    const bestDate = shelfDays > 0 ? addDays(els.date.value, shelfDays) : null;
+    setOrDash(els.pBest, bestDate ? fmtDate(bestDate) : '—');
+    setOrDash(els.pWeight, els.weight.value);
+    setOrDash(els.pStorage, els.storage.value);
+    const hasKbju = [els.kcal, els.prot, els.fat, els.carb].some(e => e.value.trim());
+    els.pKbju.hidden = !hasKbju;
+    if (hasKbju){
+      setOrDash(els.pKcal, els.kcal.value);
+      setOrDash(els.pProt, els.prot.value);
+      setOrDash(els.pFat, els.fat.value);
+      setOrDash(els.pCarb, els.carb.value);
+    }
+    renderSheetPreview();
+  }
+
+  // ===== Cart =====
+  function renderCart(){
+    if (state.labels.length === 0){
+      els.cart.innerHTML = '<div class="cart-empty">Пока пусто. Заполните форму слева и жмите «Добавить на лист».</div>';
+      els.cartCount.textContent = '';
+    } else {
+      els.cartCount.textContent = `· ${state.labels.length} ${state.labels.length === 1 ? 'этикетка' : state.labels.length < 5 ? 'этикетки' : 'этикеток'}`;
+      els.cart.innerHTML = '<div class="cart-items">' + state.labels.map(l => `
+        <div class="cart-item ${state.editingId === l.id ? 'editing' : ''}" data-id="${l.id}">
+          <div class="ci-thumb theme-${l.theme}">${THEME_ICON[l.theme]}</div>
+          <div class="ci-name">${escape(l.name || 'Без названия')}<small>${THEME_LABEL[l.theme]} · ${shapeLabel(l.shape)}</small></div>
+          <div class="ci-actions">
+            <button data-action="edit" title="редактировать">✏</button>
+            <button data-action="dup" title="дублировать">⎘</button>
+            <button data-action="del" title="удалить">✕</button>
+          </div>
+        </div>
+      `).join('') + '</div>';
+
+      els.cart.querySelectorAll('.cart-item').forEach(row => {
+        const id = parseInt(row.dataset.id, 10);
+        row.querySelectorAll('button[data-action]').forEach(btn => {
+          btn.addEventListener('click', e => {
+            e.stopPropagation();
+            const a = btn.dataset.action;
+            if (a === 'edit') startEdit(id);
+            if (a === 'dup') duplicateLabel(id);
+            if (a === 'del') deleteLabel(id);
+          });
+        });
+        row.addEventListener('click', () => startEdit(id));
+      });
+    }
+    renderSheetPreview();
+  }
+
+  function shapeLabel(s){
+    return s === 'square' ? 'квадрат' : s === 'horiz' ? 'горизонт' : 'вертикаль';
+  }
+
+  function clearForm(){
+    els.name.value = '';
+    els.desc.value = '';
+    els.date.value = new Date().toISOString().slice(0, 10);
+    els.weight.value = '';
+    els.storage.value = STORAGE_DEFAULTS[state.theme] || '';
+    ['kcal','prot','fat','carb'].forEach(k => els[k].value = '');
+    els.shelf.selectedIndex = 0;
+    renderPreview();
+  }
+
+  function addLabels(count){
+    const tpl = readForm();
+    if (!tpl.name.trim()){
+      els.name.focus();
+      return;
+    }
+    for (let i = 0; i < count; i++){
+      state.labels.push({ id: nextId++, ...tpl });
+    }
+    renderCart();
+    clearForm();
+    els.name.focus();
+  }
+
+  function startEdit(id){
+    const item = state.labels.find(l => l.id === id);
+    if (!item) return;
+    state.editingId = id;
+    fillForm(item);
+    els.formTitle.textContent = 'Редактирование этикетки';
+    els.addOne.hidden = true;
+    els.addSix.hidden = true;
+    els.saveEdit.hidden = false;
+    els.cancelEdit.hidden = false;
+    renderCart();
+    document.querySelector('.card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function endEdit(){
+    state.editingId = null;
+    els.formTitle.textContent = 'Новая этикетка';
+    els.addOne.hidden = false;
+    els.addSix.hidden = false;
+    els.saveEdit.hidden = true;
+    els.cancelEdit.hidden = true;
+    renderCart();
+  }
+
+  function saveEdit(){
+    const idx = state.labels.findIndex(l => l.id === state.editingId);
+    if (idx < 0) return endEdit();
+    state.labels[idx] = { id: state.editingId, ...readForm() };
+    endEdit();
+  }
+
+  function duplicateLabel(id){
+    const item = state.labels.find(l => l.id === id);
+    if (!item) return;
+    state.labels.push({ ...item, id: nextId++ });
+    renderCart();
+  }
+
+  function deleteLabel(id){
+    state.labels = state.labels.filter(l => l.id !== id);
+    if (state.editingId === id) endEdit();
+    renderCart();
+  }
+
+  // ===== Sheet preview (mini) =====
+  function renderSheetPreview(){
+    const labels = state.labels;
+    if (labels.length === 0){
+      els.sheetPreview.innerHTML = '<div style="color:var(--soft);font-style:italic;font-size:11px;width:100%;text-align:center;align-self:center">Лист пуст</div>';
+      els.sheetInfo.innerHTML = `<strong>${state.format}</strong> · пусто`;
+      return;
+    }
+    els.sheetPreview.innerHTML = labels.map(l => {
+      const date = l.date ? fmtDate(l.date) : '';
+      const shelfDays = parseInt(l.shelfDays, 10);
+      const best = shelfDays > 0 ? fmtDate(addDays(l.date, shelfDays)) : '';
+      return `<div class="mini-label theme-${l.theme} shape-${l.shape}">
+        <div class="mini-accent"></div>
+        <div class="mini-name">${escape(l.name || '—')}</div>
+        <div class="mini-date">${date ? `<strong>${date}</strong>` : ''}${best ? ` → <strong>${best}</strong>` : ''}</div>
+      </div>`;
+    }).join('');
+    els.sheetInfo.innerHTML = `<strong>${state.format}</strong> · ${labels.length} ${labels.length === 1 ? 'этикетка' : labels.length < 5 ? 'этикетки' : 'этикеток'} на листе`;
+  }
+
+  // ===== Print =====
+  function buildPrintSheet(){
+    if (state.labels.length === 0) return;
+    els.printSheet.innerHTML = state.labels.map(l => {
+      const date = l.date ? fmtDate(l.date) : '';
+      const shelfDays = parseInt(l.shelfDays, 10);
+      const best = shelfDays > 0 ? fmtDate(addDays(l.date, shelfDays)) : '';
+      const hasKbju = [l.kcal, l.prot, l.fat, l.carb].some(v => v && String(v).trim());
+      return `<div class="label-card theme-${l.theme} shape-${l.shape}">
+        <div class="accent-bar"></div>
+        <div class="label-head">
+          <img class="label-logo" src="logo.png" alt="">
+          <span class="label-theme-tag">${THEME_LABEL[l.theme]}</span>
+        </div>
+        <div class="label-name">${escape(l.name || '—')}</div>
+        <div class="label-desc">${escape(l.desc || '')}</div>
+        <div class="label-meta">
+          <div class="l">Заготовлено</div><div class="v">${date || '—'}</div>
+          <div class="l">Годен до</div><div class="v">${best || '—'}</div>
+          <div class="l">Объём/масса</div><div class="v">${escape(l.weight || '—')}</div>
+          <div class="l">Хранение</div><div class="v">${escape(l.storage || '—')}</div>
+        </div>
+        ${hasKbju ? `<div class="label-kbju">
+          <span><span class="v">${escape(l.kcal || '—')}</span>ккал</span>
+          <span><span class="v">${escape(l.prot || '—')}</span>Б</span>
+          <span><span class="v">${escape(l.fat || '—')}</span>Ж</span>
+          <span><span class="v">${escape(l.carb || '—')}</span>У</span>
+        </div>` : ''}
+      </div>`;
+    }).join('');
+  }
+
+  // ===== Tabs =====
+  function setTheme(t){
+    state.theme = t;
+    document.querySelectorAll('#theme-tabs .tab').forEach(b => b.classList.toggle('active', b.dataset.theme === t));
+    if (state.editingId === null){
+      // Авто-форма по умолчанию для темы
+      setShape(THEME_DEFAULT_SHAPE[t]);
+      // Условия хранения по дефолту
+      if (!els.storage.value || Object.values(STORAGE_DEFAULTS).includes(els.storage.value)){
+        els.storage.value = STORAGE_DEFAULTS[t];
+      }
+    }
+    fillShelf();
+    renderPreview();
+  }
+
+  function setShape(s){
+    state.shape = s;
+    document.querySelectorAll('#shape-tabs .tab').forEach(b => b.classList.toggle('active', b.dataset.shape === s));
+    renderPreview();
+  }
+
+  function setFormat(f){
+    state.format = f;
+    document.body.classList.remove('format-a4', 'format-a5', 'format-letter');
+    document.body.classList.add('format-' + f.toLowerCase());
+    setPageRule(f);
+    renderSheetPreview();
+  }
+
+  // ===== Wire up =====
+  document.querySelectorAll('#theme-tabs .tab').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.theme)));
+  document.querySelectorAll('#shape-tabs .tab').forEach(b => b.addEventListener('click', () => setShape(b.dataset.shape)));
+  ['name','desc','date','shelf','weight','storage','kcal','prot','fat','carb'].forEach(k => {
+    els[k].addEventListener('input', renderPreview);
+    els[k].addEventListener('change', renderPreview);
+    // Авто-выделение текста при фокусе — чтобы не стирать руками
+    if (els[k].tagName === 'INPUT' || els[k].tagName === 'TEXTAREA'){
+      els[k].addEventListener('focus', e => {
+        if (e.target.value) setTimeout(() => e.target.select(), 0);
+      });
+    }
+  });
+  els.formatSel.addEventListener('change', () => setFormat(els.formatSel.value));
+
+  els.addOne.addEventListener('click', () => addLabels(1));
+  els.addSix.addEventListener('click', () => addLabels(6));
+  els.saveEdit.addEventListener('click', saveEdit);
+  els.cancelEdit.addEventListener('click', endEdit);
+  els.clearCart.addEventListener('click', () => {
+    if (state.labels.length === 0) return;
+    if (!confirm('Очистить весь лист?')) return;
+    state.labels = [];
+    if (state.editingId !== null) endEdit();
+    renderCart();
+  });
+
+  document.getElementById('print-btn').addEventListener('click', () => {
+    if (state.labels.length === 0){ alert('Лист пуст. Добавьте хотя бы одну этикетку.'); return; }
+    buildPrintSheet();
+    setTimeout(() => window.print(), 50);
+  });
+
+  // ===== Init =====
+  els.date.value = new Date().toISOString().slice(0, 10);
+  fillShelf();
+  setTheme('freezer');
+  setFormat('A4');
+  renderPreview();
+  renderCart();
+})();
+</script>
+</body>
+</html>
